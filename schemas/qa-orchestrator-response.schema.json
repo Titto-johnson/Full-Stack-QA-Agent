@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/qa-orchestrator-response.schema.json",
+  "title": "QA Orchestrator Response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "selected_agents",
+    "execution_strategy",
+    "required_inputs_before_execution",
+    "orchestrator_risks",
+    "human_review_required"
+  ],
+  "properties": {
+    "run_id": { "type": "string", "minLength": 1 },
+    "selected_agents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["agent_id", "reason", "execution_mode", "scoped_focus"],
+        "properties": {
+          "agent_id": { "type": "string" },
+          "reason": { "type": "string" },
+          "execution_mode": {
+            "type": "string",
+            "enum": ["plan", "review", "generate_tests", "execute_checklist", "summarize"]
+          },
+          "scoped_focus": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "execution_strategy": {
+      "type": "string",
+      "enum": ["fan_out", "pipeline", "review_gate", "human_escalation", "rerun"]
+    },
+    "required_inputs_before_execution": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "orchestrator_risks": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "human_review_required": { "type": "boolean" }
+  }
+}

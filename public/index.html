@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>QA Agent Platform</title>
+    <link rel="stylesheet" href="/app.css">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="rail">
+        <div class="brand">
+          <span class="brand-mark">QA</span>
+          <div>
+            <strong>QA Agent Platform</strong>
+            <small id="provider-status">Loading provider</small>
+          </div>
+        </div>
+        <nav>
+          <button class="nav active" data-view="dashboard" type="button">Dashboard</button>
+          <button class="nav" data-view="new-run" type="button">New QA Run</button>
+          <button class="nav" data-view="repo-review" type="button">Repo Review</button>
+          <button class="nav" data-view="adapters" type="button">Adapters</button>
+          <button class="nav" data-view="agents" type="button">Agents</button>
+          <button class="nav" data-view="runs" type="button">Run History</button>
+        </nav>
+      </aside>
+
+      <main>
+        <section class="view active" id="view-dashboard">
+          <header class="topbar">
+            <div>
+              <p class="eyebrow">Review board</p>
+              <h1 id="dashboard-title">QA operations dashboard</h1>
+            </div>
+            <button id="refresh" class="secondary" type="button">Refresh</button>
+          </header>
+
+          <section class="metrics-grid">
+            <article class="metric-card">
+              <span>Runs</span>
+              <strong id="metric-runs">0</strong>
+            </article>
+            <article class="metric-card">
+              <span>Agents</span>
+              <strong id="metric-agents">0</strong>
+            </article>
+            <article class="metric-card">
+              <span>Latest Risk</span>
+              <strong id="metric-risk">--</strong>
+            </article>
+            <article class="metric-card">
+              <span>Recommendation</span>
+              <strong id="metric-recommendation">--</strong>
+            </article>
+          </section>
+
+          <section class="split-layout">
+            <article class="panel">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Latest run</p>
+                  <h2 id="latest-title">No QA run selected</h2>
+                </div>
+                <span id="latest-status" class="status-pill neutral">Idle</span>
+              </div>
+              <p id="latest-summary" class="muted">Create a QA run to see orchestrator selection, agent findings, and review board output.</p>
+              <div id="selected-agents" class="agent-strip"></div>
+            </article>
+
+            <article class="panel">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Required actions</p>
+                  <h2>Next QA moves</h2>
+                </div>
+              </div>
+              <div id="next-actions" class="stack-list"></div>
+            </article>
+          </section>
+
+          <section class="panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Accountability</p>
+                <h2>Guardrail assessment</h2>
+              </div>
+              <span id="guardrail-status" class="status-pill neutral">Not run</span>
+            </div>
+            <section class="metrics-grid compact-metrics">
+              <article class="metric-card">
+                <span>Evidence</span>
+                <strong id="guardrail-evidence">0</strong>
+              </article>
+              <article class="metric-card">
+                <span>Assumptions</span>
+                <strong id="guardrail-assumptions">0</strong>
+              </article>
+              <article class="metric-card">
+                <span>Limitations</span>
+                <strong id="guardrail-limitations">0</strong>
+              </article>
+              <article class="metric-card">
+                <span>Human Review</span>
+                <strong id="guardrail-human-review">No</strong>
+              </article>
+            </section>
+            <div id="guardrail-details" class="guardrail-grid"></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Findings</p>
+                <h2>Review board merged findings</h2>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Severity</th>
+                    <th>Finding</th>
+                    <th>Source Agents</th>
+                    <th>Required Action</th>
+                  </tr>
+                </thead>
+                <tbody id="findings-table"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Agent outputs</p>
+                <h2>Specialist results</h2>
+              </div>
+            </div>
+            <div id="agent-results" class="agent-results"></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-new-run">
+          <header class="topbar">
+            <div>
+              <p class="eyebrow">Input contract</p>
+              <h1>Create QA run</h1>
+            </div>
+            <button id="load-example" class="secondary" type="button">Load Example</button>
+          </header>
+
+          <form id="qa-run-form" class="form-panel">
+            <fieldset>
+              <legend>Project Context</legend>
+              <label>
+                Product name
+                <input name="product_name" placeholder="ShopFlow" required>
+              </label>
+              <label>
+                Domain
+                <input name="domain" placeholder="E-commerce" required>
+              </label>
+              <label>
+                Users
+                <input name="users" placeholder="guest, registered_user, admin">
+              </label>
+              <label>
+                Environments
+                <input name="environments" placeholder="qa, staging">
+              </label>
+              <label class="wide">
+                Business goals
+                <textarea name="business_goals" placeholder="One goal per line"></textarea>
+              </label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Work Item</legend>
+              <label>
+                Work item ID
+                <input name="work_item_id" placeholder="SF-142" required>
+              </label>
+              <label>
+                Type
+                <select name="work_item_type">
+                  <option value="user_story">User story</option>
+                  <option value="defect">Defect</option>
+                  <option value="release">Release</option>
+                  <option value="api_change">API change</option>
+                </select>
+              </label>
+              <label class="wide">
+                Title
+                <input name="title" placeholder="Guest checkout" required>
+              </label>
+              <label class="wide">
+                Description
+                <textarea name="description" placeholder="As a guest user, I can complete checkout without creating an account." required></textarea>
+              </label>
+              <label class="wide">
+                Acceptance criteria
+                <textarea name="acceptance_criteria" placeholder="One criterion per line"></textarea>
+              </label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Artifacts & Constraints</legend>
+              <label>
+                API specs
+                <input name="api_specs" placeholder="artifact://openapi/checkout">
+              </label>
+              <label>
+                Design links
+                <input name="design_links" placeholder="artifact://figma/guest-checkout">
+              </label>
+              <label>
+                Database notes
+                <input name="database_notes" placeholder="Orders persist with guest_user flag">
+              </label>
+              <label>
+                Compliance
+                <input name="compliance" placeholder="PCI, SOC2">
+              </label>
+              <label>
+                Browsers
+                <input name="supported_browsers" placeholder="Chrome, Edge, Safari">
+              </label>
+              <label>
+                Devices
+                <input name="supported_devices" placeholder="desktop, mobile">
+              </label>
+              <label>
+                Execution mode
+                <select name="execution_mode">
+                  <option value="review">Review</option>
+                  <option value="plan">Plan</option>
+                  <option value="generate_tests">Generate tests</option>
+                  <option value="execute_checklist">Execute checklist</option>
+                  <option value="summarize">Summarize</option>
+                </select>
+              </label>
+              <label>
+                Timeline
+                <input name="timeline" placeholder="current sprint">
+              </label>
+            </fieldset>
+
+            <div class="form-actions">
+              <button id="submit-run" type="submit">Create QA Run</button>
+              <span id="form-status" class="muted"></span>
+            </div>
+          </form>
+        </section>
+
+        <section class="view" id="view-repo-review">
+          <header class="topbar">
+            <div>
+              <p class="eyebrow">Open source contribution</p>
+              <h1>GitHub repository review</h1>
+            </div>
+          </header>
+
+          <form id="repo-review-form" class="form-panel">
+            <fieldset>
+              <legend>Repository Input</legend>
+              <label class="wide">
+                GitHub repository URL
+                <input name="repo_url" placeholder="https://github.com/owner/repo" required>
+              </label>
+              <label>
+                Mode
+                <select name="mode">
+                  <option value="bug_hunt">Bug hunt</option>
+                  <option value="contribution_scan">Contribution scan</option>
+                  <option value="test_gap_review">Test gap review</option>
+                </select>
+              </label>
+              <label>
+                Depth
+                <select name="depth">
+                  <option value="standard">Standard</option>
+                  <option value="quick">Quick</option>
+                </select>
+              </label>
+            </fieldset>
+            <div class="form-actions">
+              <button id="submit-repo-review" type="submit">Review Repository</button>
+              <span id="repo-review-status" class="muted"></span>
+            </div>
+          </form>
+
+          <section class="panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Contribution output</p>
+                <h2>Open-source suggestions</h2>
+              </div>
+            </div>
+            <div id="contribution-suggestions" class="agent-results"></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-adapters">
+          <header class="topbar">
+            <div>
+              <p class="eyebrow">Tool governance</p>
+              <h1>Adapters and audit</h1>
+            </div>
+            <button id="refresh-audit" class="secondary" type="button">Refresh Audit</button>
+          </header>
+          <section class="panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Registry</p>
+                <h2>Tool adapter status</h2>
+              </div>
+            </div>
+            <div id="adapter-catalog" class="catalog-grid"></div>
+          </section>
+          <section class="panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Audit log</p>
+                <h2>Recent tool activity</h2>
+              </div>
+            </div>
+            <div id="tool-audit" class="history-list"></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-agents">
+          <header class="topbar">
+            <div>
+              <p class="eyebrow">Registry</p>
+              <h1>Agent catalog</h1>
+            </div>
+          </header>
+          <div id="agent-catalog" class="catalog-grid"></div>
+        </section>
+
+        <section class="view" id="view-runs">
+          <header class="topbar">
+            <div>
+              <p class="eyebrow">Audit trail</p>
+              <h1>Run history</h1>
+            </div>
+          </header>
+          <div id="run-history" class="history-list"></div>
+        </section>
+      </main>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>

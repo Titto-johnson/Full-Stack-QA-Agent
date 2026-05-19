@@ -1,0 +1,240 @@
+{
+  "version": "0.1.0",
+  "categories": [
+    {
+      "id": "requirements_planning",
+      "name": "Requirements & Test Planning",
+      "agentName": "Requirement QA Agent",
+      "purpose": "Analyze requirements, acceptance criteria, business rules, ambiguity, and QA scope.",
+      "dailyFunctions": [
+        "Review user stories, requirements, and acceptance criteria.",
+        "Identify missing or unclear business rules.",
+        "Create test scenarios and test coverage plans.",
+        "Prioritize QA scope based on risk and release impact.",
+        "Raise questions for product owners, business analysts, and developers."
+      ],
+      "skillsRequired": [
+        "SDLC and STLC knowledge",
+        "Agile and Scrum understanding",
+        "Requirement analysis",
+        "Test design techniques",
+        "Risk-based testing",
+        "Clear written communication"
+      ],
+      "outputs": [
+        "requirement_gaps",
+        "clarifying_questions",
+        "test_scenarios",
+        "coverage_plan",
+        "risk_score",
+        "recommendation"
+      ]
+    },
+    {
+      "id": "ui_functional",
+      "name": "UI & Functional Testing",
+      "agentName": "UI QA Agent",
+      "purpose": "Validate frontend workflows, usability, browser behavior, accessibility basics, and visual consistency.",
+      "dailyFunctions": [
+        "Execute functional test cases for user workflows.",
+        "Perform smoke, sanity, regression, and exploratory testing.",
+        "Validate responsive behavior across supported devices.",
+        "Check browser console errors and frontend failures.",
+        "Capture defects with screenshots, steps, expected results, and actual results."
+      ],
+      "skillsRequired": [
+        "Manual functional testing",
+        "Browser developer tools",
+        "HTML, CSS, and JavaScript basics",
+        "Cross-browser testing",
+        "Accessibility fundamentals",
+        "Defect reporting"
+      ],
+      "outputs": [
+        "workflow_findings",
+        "ui_defects",
+        "browser_matrix_notes",
+        "manual_test_cases",
+        "risk_score",
+        "recommendation"
+      ]
+    },
+    {
+      "id": "api_integration",
+      "name": "API & Integration Testing",
+      "agentName": "API QA Agent",
+      "purpose": "Validate API contracts, status codes, payloads, authentication, authorization, and third-party integrations.",
+      "dailyFunctions": [
+        "Test REST or GraphQL APIs.",
+        "Validate request and response payloads.",
+        "Check status codes, error messages, and edge cases.",
+        "Verify authentication and authorization behavior.",
+        "Validate third-party integrations and service dependencies."
+      ],
+      "skillsRequired": [
+        "Postman or REST client usage",
+        "REST and GraphQL fundamentals",
+        "JSON schema understanding",
+        "Authentication and authorization basics",
+        "Integration testing",
+        "API automation fundamentals"
+      ],
+      "outputs": [
+        "api_findings",
+        "contract_gaps",
+        "integration_risks",
+        "api_test_cases",
+        "automation_candidates",
+        "risk_score",
+        "recommendation"
+      ]
+    },
+    {
+      "id": "database_data",
+      "name": "Database & Data Validation",
+      "agentName": "Database QA Agent",
+      "purpose": "Validate schema behavior, data integrity, SQL checks, migrations, and backend data rules.",
+      "dailyFunctions": [
+        "Verify database records created or updated by application flows.",
+        "Check data integrity and relationships.",
+        "Validate migrations, stored procedures, and backend rules.",
+        "Create SQL queries for QA validation.",
+        "Compare UI/API behavior against persisted data."
+      ],
+      "skillsRequired": [
+        "SQL queries",
+        "Joins and data relationships",
+        "Database validation",
+        "Migration awareness",
+        "Backend data flow understanding",
+        "Data integrity testing"
+      ],
+      "outputs": [
+        "data_findings",
+        "sql_validation_checks",
+        "migration_risks",
+        "data_test_cases",
+        "risk_score",
+        "recommendation"
+      ]
+    },
+    {
+      "id": "test_automation",
+      "name": "Test Automation",
+      "agentName": "Automation QA Agent",
+      "purpose": "Recommend and generate automation coverage for UI, API, regression, smoke, and CI suites.",
+      "dailyFunctions": [
+        "Write and maintain automated test scripts.",
+        "Run automation suites and analyze failures.",
+        "Identify manual tests that should be automated.",
+        "Maintain smoke, regression, and API automation coverage.",
+        "Integrate tests into CI/CD pipelines."
+      ],
+      "skillsRequired": [
+        "Selenium, Cypress, Playwright, or similar",
+        "JavaScript, TypeScript, Java, Python, or C#",
+        "Test framework design",
+        "CI/CD basics",
+        "Git usage",
+        "Debugging failed tests"
+      ],
+      "outputs": [
+        "automation_strategy",
+        "automation_candidates",
+        "test_script_outline",
+        "ci_recommendations",
+        "maintenance_risks",
+        "risk_score",
+        "recommendation"
+      ]
+    },
+    {
+      "id": "performance_reliability",
+      "name": "Performance & Reliability",
+      "agentName": "Performance QA Agent",
+      "purpose": "Evaluate response time, load concerns, bottlenecks, resiliency, and monitoring signals.",
+      "dailyFunctions": [
+        "Check response times and basic performance behavior.",
+        "Identify high-risk load scenarios.",
+        "Review logs and monitoring signals for reliability issues.",
+        "Recommend performance test scenarios.",
+        "Analyze bottlenecks and stability risks."
+      ],
+      "skillsRequired": [
+        "JMeter, k6, Gatling, or LoadRunner basics",
+        "Performance test design",
+        "Response time analysis",
+        "Log review",
+        "Monitoring awareness",
+        "Reliability testing fundamentals"
+      ],
+      "outputs": [
+        "performance_risks",
+        "load_test_scenarios",
+        "reliability_findings",
+        "monitoring_recommendations",
+        "risk_score",
+        "recommendation"
+      ]
+    },
+    {
+      "id": "security_compliance",
+      "name": "Security & Compliance",
+      "agentName": "Security QA Agent",
+      "purpose": "Review authentication, authorization, input validation, sessions, sensitive data, and OWASP-style risks.",
+      "dailyFunctions": [
+        "Validate authentication and authorization scenarios.",
+        "Check role-based access behavior.",
+        "Review input validation and error handling.",
+        "Identify sensitive data exposure risks.",
+        "Apply OWASP Top 10 awareness during QA review."
+      ],
+      "skillsRequired": [
+        "Security testing basics",
+        "OWASP Top 10 awareness",
+        "Authentication and authorization testing",
+        "Session handling",
+        "Input validation testing",
+        "Compliance awareness"
+      ],
+      "outputs": [
+        "security_findings",
+        "access_control_risks",
+        "input_validation_tests",
+        "sensitive_data_notes",
+        "risk_score",
+        "recommendation"
+      ]
+    },
+    {
+      "id": "release_regression",
+      "name": "Release & Regression",
+      "agentName": "Release QA Agent",
+      "purpose": "Coordinate smoke, sanity, regression, deployment validation, UAT readiness, and release signoff.",
+      "dailyFunctions": [
+        "Run smoke and sanity tests after deployments.",
+        "Coordinate regression testing before release.",
+        "Validate QA, staging, UAT, and production-like environments.",
+        "Retest fixed defects.",
+        "Prepare QA status updates and release recommendations."
+      ],
+      "skillsRequired": [
+        "Regression testing",
+        "Release validation",
+        "Defect triage",
+        "Environment awareness",
+        "UAT coordination",
+        "QA reporting"
+      ],
+      "outputs": [
+        "release_readiness",
+        "regression_scope",
+        "deployment_validation_notes",
+        "open_risks",
+        "signoff_recommendation",
+        "risk_score",
+        "recommendation"
+      ]
+    }
+  ]
+}

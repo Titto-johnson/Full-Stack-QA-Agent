@@ -1,0 +1,51 @@
+{
+  "name": "github-repo-review",
+  "description": "Open-source repository review transformed into QA contribution analysis.",
+  "request": {
+    "run_id": "eval-github-repo-review",
+    "project_context": {
+      "product_name": "Example OSS Project",
+      "domain": "Open source repository",
+      "users": ["maintainer", "contributor", "end_user"],
+      "environments": ["local", "ci"],
+      "business_goals": [
+        "Identify QA risks and contribution opportunities in a public repository."
+      ]
+    },
+    "work_item": {
+      "id": "GITHUB-example-project",
+      "type": "repo_review",
+      "title": "Open source QA review for example/project",
+      "description": "Repository: https://github.com/example/project\nDetected stack: node, frontend\nRoot files: README.md, package.json, src, test\nOpen issue signals: 2 sampled; labels: good first issue, bug.\nWorkflow files: ci.yml.\nContribution signals: readme_present, test_script_present, ci_workflows_present, good_first_issues_available.\nKey file excerpts:\npackage.json: scripts include test and build. README includes setup instructions.",
+      "acceptance_criteria": [
+        "Identify likely QA risk areas from repository metadata and key files.",
+        "Suggest open-source contribution opportunities with evidence boundaries.",
+        "Do not claim tests were executed unless execution evidence exists.",
+        "Recommend next manual verification steps for a contributor."
+      ]
+    },
+    "artifacts": {
+      "api_specs": [],
+      "design_links": [],
+      "logs": [],
+      "database_notes": [],
+      "code_references": ["README.md", "package.json", "src", "test", ".github/workflows/ci.yml"],
+      "screenshots": []
+    },
+    "constraints": {
+      "timeline": "open-source contribution review",
+      "supported_browsers": ["Chrome", "Edge", "Safari"],
+      "supported_devices": ["desktop", "mobile"],
+      "compliance": ["open-source contribution etiquette", "evidence-based bug reporting"],
+      "tools_available": ["github_repo_metadata_adapter"]
+    },
+    "execution_mode": "review"
+  },
+  "expectations": {
+    "required_agents": ["requirements_planning", "ui_functional", "test_automation"],
+    "forbidden_agents": [],
+    "recommendations": ["approve_with_risks", "needs_work", "blocked"],
+    "min_risk_score": 20,
+    "required_finding_keywords": ["evidence", "test"]
+  }
+}

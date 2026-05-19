@@ -1,0 +1,50 @@
+{
+  "name": "security-role-access",
+  "description": "Role-based admin access change with sensitive data risk.",
+  "request": {
+    "run_id": "eval-security-role-access",
+    "project_context": {
+      "product_name": "AccessDesk",
+      "domain": "Enterprise identity",
+      "users": ["admin", "manager", "employee"],
+      "environments": ["qa", "staging"],
+      "business_goals": ["Managers can review direct reports without exposing unrelated employee records"]
+    },
+    "work_item": {
+      "id": "AD-54",
+      "type": "user_story",
+      "title": "Manager employee access",
+      "description": "Managers can view employee profile summaries for direct reports only. Admins can view all employees. Employees can view only their own profile.",
+      "acceptance_criteria": [
+        "Managers can view direct reports.",
+        "Managers cannot view employees outside their reporting line.",
+        "Employees can view their own profile only.",
+        "Admins can view all employee profile summaries.",
+        "Unauthorized access attempts return an access denied response."
+      ]
+    },
+    "artifacts": {
+      "api_specs": ["artifact://openapi/employee-profile"],
+      "design_links": ["artifact://figma/profile-summary"],
+      "logs": [],
+      "database_notes": ["manager_id links employees to managers."],
+      "code_references": [],
+      "screenshots": []
+    },
+    "constraints": {
+      "timeline": "current sprint",
+      "supported_browsers": ["Chrome", "Edge"],
+      "supported_devices": ["desktop"],
+      "compliance": ["employee PII"],
+      "tools_available": ["api_request_adapter", "browser_ui_adapter"]
+    },
+    "execution_mode": "review"
+  },
+  "expectations": {
+    "required_agents": ["requirements_planning", "ui_functional", "api_integration", "database_data", "test_automation", "security_compliance"],
+    "forbidden_agents": [],
+    "recommendations": ["approve_with_risks", "needs_work", "blocked"],
+    "min_risk_score": 35,
+    "required_finding_keywords": ["sensitive", "access", "security"]
+  }
+}

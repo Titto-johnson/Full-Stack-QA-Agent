@@ -1,0 +1,53 @@
+{
+  "run_id": "qa-run-guest-checkout-001",
+  "selected_agents": [
+    {
+      "agent_id": "requirements_planning",
+      "reason": "The request is a user story with acceptance criteria that need testability and coverage review.",
+      "execution_mode": "review",
+      "scoped_focus": ["acceptance criteria", "business rules", "test scenarios", "missing inputs"]
+    },
+    {
+      "agent_id": "ui_functional",
+      "reason": "Guest checkout is a user-visible workflow across desktop and mobile browsers.",
+      "execution_mode": "generate_tests",
+      "scoped_focus": ["checkout workflow", "validation states", "responsive behavior", "confirmation state"]
+    },
+    {
+      "agent_id": "api_integration",
+      "reason": "The request references checkout API behavior and payment flow.",
+      "execution_mode": "review",
+      "scoped_focus": ["checkout endpoint", "payload validation", "status codes", "payment integration"]
+    },
+    {
+      "agent_id": "database_data",
+      "reason": "The story requires order persistence and admin order visibility.",
+      "execution_mode": "review",
+      "scoped_focus": ["order persistence", "guest user flag", "admin visibility", "data integrity"]
+    },
+    {
+      "agent_id": "test_automation",
+      "reason": "Guest checkout is a critical repeatable regression path.",
+      "execution_mode": "generate_tests",
+      "scoped_focus": ["smoke automation", "API validation automation", "CI regression candidates"]
+    },
+    {
+      "agent_id": "security_compliance",
+      "reason": "The flow includes payment handling and guest user data.",
+      "execution_mode": "review",
+      "scoped_focus": ["sensitive data", "payment flow", "guest access", "input validation"]
+    },
+    {
+      "agent_id": "release_regression",
+      "reason": "The feature affects a revenue-critical release path and requires release readiness review.",
+      "execution_mode": "plan",
+      "scoped_focus": ["smoke scope", "regression scope", "release blockers"]
+    }
+  ],
+  "execution_strategy": "fan_out",
+  "required_inputs_before_execution": [],
+  "orchestrator_risks": [
+    "Payment failure behavior is not defined in the provided acceptance criteria."
+  ],
+  "human_review_required": false
+}

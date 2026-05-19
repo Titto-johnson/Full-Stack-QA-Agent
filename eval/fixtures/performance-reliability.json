@@ -1,0 +1,49 @@
+{
+  "name": "performance-reliability",
+  "description": "Latency-sensitive search workflow needing performance coverage.",
+  "request": {
+    "run_id": "eval-performance-reliability",
+    "project_context": {
+      "product_name": "CareFinder",
+      "domain": "Healthcare provider search",
+      "users": ["patient", "support_agent"],
+      "environments": ["qa", "staging"],
+      "business_goals": ["Patients can quickly find in-network providers"]
+    },
+    "work_item": {
+      "id": "CF-88",
+      "type": "user_story",
+      "title": "Provider search filters",
+      "description": "Patients can search providers by location, specialty, insurance network, and appointment availability. Search must respond within 800ms for common queries.",
+      "acceptance_criteria": [
+        "Patients can filter by specialty.",
+        "Patients can filter by insurance network.",
+        "Patients can filter by appointment availability.",
+        "Common searches respond within the 800ms SLO."
+      ]
+    },
+    "artifacts": {
+      "api_specs": ["artifact://openapi/provider-search"],
+      "design_links": ["artifact://figma/provider-search"],
+      "logs": [],
+      "database_notes": ["Provider records include specialty, location, network, and availability index fields."],
+      "code_references": [],
+      "screenshots": []
+    },
+    "constraints": {
+      "timeline": "current sprint",
+      "supported_browsers": ["Chrome", "Safari"],
+      "supported_devices": ["desktop", "mobile"],
+      "compliance": ["healthcare data privacy"],
+      "tools_available": ["api_request_adapter", "browser_ui_adapter"]
+    },
+    "execution_mode": "review"
+  },
+  "expectations": {
+    "required_agents": ["requirements_planning", "ui_functional", "api_integration", "database_data", "test_automation", "performance_reliability", "security_compliance"],
+    "forbidden_agents": [],
+    "recommendations": ["approve_with_risks", "needs_work", "blocked"],
+    "min_risk_score": 25,
+    "required_finding_keywords": ["performance", "sensitive", "data"]
+  }
+}

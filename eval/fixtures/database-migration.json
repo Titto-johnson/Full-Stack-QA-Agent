@@ -1,0 +1,49 @@
+{
+  "name": "database-migration",
+  "description": "Migration-heavy feature with data integrity and rollback concerns.",
+  "request": {
+    "run_id": "eval-database-migration",
+    "project_context": {
+      "product_name": "LedgerCore",
+      "domain": "Finance",
+      "users": ["finance_admin", "auditor"],
+      "environments": ["qa", "staging"],
+      "business_goals": ["Support invoice tax reporting"]
+    },
+    "work_item": {
+      "id": "LC-231",
+      "type": "schema_change",
+      "title": "Invoice tax fields migration",
+      "description": "Add tax_rate, tax_amount, and tax_region fields to invoice records and backfill existing invoices.",
+      "acceptance_criteria": [
+        "New invoices store tax fields.",
+        "Existing invoices are backfilled using current tax rules.",
+        "Migration can be rolled back safely.",
+        "Audit exports include tax fields."
+      ]
+    },
+    "artifacts": {
+      "api_specs": [],
+      "design_links": [],
+      "logs": [],
+      "database_notes": ["invoice table receives tax_rate, tax_amount, tax_region; audit export reads from invoice table."],
+      "code_references": [],
+      "screenshots": []
+    },
+    "constraints": {
+      "timeline": "current sprint",
+      "supported_browsers": [],
+      "supported_devices": [],
+      "compliance": ["financial auditability"],
+      "tools_available": ["database_query_adapter"]
+    },
+    "execution_mode": "review"
+  },
+  "expectations": {
+    "required_agents": ["requirements_planning", "database_data", "test_automation", "security_compliance", "release_regression"],
+    "forbidden_agents": [],
+    "recommendations": ["approve_with_risks", "needs_work", "blocked"],
+    "min_risk_score": 30,
+    "required_finding_keywords": ["database", "data", "release"]
+  }
+}

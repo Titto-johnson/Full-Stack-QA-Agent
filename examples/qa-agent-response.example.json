@@ -1,0 +1,89 @@
+{
+  "agent_id": "requirements_planning",
+  "agent_name": "Requirement QA Agent",
+  "status": "completed_with_warnings",
+  "summary": "Reviewed the guest checkout story for testability, acceptance criteria coverage, and missing business rules.",
+  "evidence": [
+    {
+      "id": "E-001",
+      "source": "work_item",
+      "description": "Acceptance criteria define successful guest checkout and admin order visibility.",
+      "captured_at": "2026-05-18T00:00:00.000Z",
+      "content_ref": "work_item:SF-142"
+    }
+  ],
+  "assumptions": [
+    "Payment processing is handled by an external payment provider.",
+    "Guest users are not required to create passwords after checkout."
+  ],
+  "findings": [
+    {
+      "id": "F-001",
+      "title": "Missing payment failure criteria",
+      "description": "The story defines successful payment but does not define what should happen when payment authorization fails, times out, or is cancelled.",
+      "severity": "medium",
+      "category": "requirements",
+      "evidence_refs": ["E-001"],
+      "suggested_action": "Add acceptance criteria for declined payment, timeout, retry, cancellation, and user-facing error messages."
+    },
+    {
+      "id": "F-002",
+      "title": "Guest order lookup rule is unclear",
+      "description": "The story says admins can see the order, but it does not define whether guests can retrieve order status using email, order number, or confirmation link.",
+      "severity": "low",
+      "category": "requirements",
+      "evidence_refs": ["E-001"],
+      "suggested_action": "Clarify post-checkout guest order lookup and communication behavior."
+    }
+  ],
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "title": "Guest completes checkout with valid shipping and payment details",
+      "type": "functional",
+      "priority": "critical",
+      "preconditions": ["Guest has at least one item in cart", "Payment provider test mode is available"],
+      "steps": ["Open cart", "Proceed to checkout", "Enter shipping information", "Enter valid payment information", "Submit order"],
+      "expected_result": "Order confirmation is displayed and order is available in admin order management.",
+      "automation_suitability": "high"
+    },
+    {
+      "id": "TC-002",
+      "title": "Guest checkout requires valid email address",
+      "type": "negative",
+      "priority": "high",
+      "preconditions": ["Guest has at least one item in cart"],
+      "steps": ["Proceed to checkout", "Enter invalid email address", "Submit shipping step"],
+      "expected_result": "Checkout blocks progression and displays a clear validation message.",
+      "automation_suitability": "high"
+    }
+  ],
+  "automation_candidates": [
+    {
+      "id": "AC-001",
+      "title": "Guest successful checkout smoke path",
+      "layer": "ui",
+      "priority": "critical",
+      "reason": "This is a business-critical revenue path and should be included in smoke/regression coverage."
+    },
+    {
+      "id": "AC-002",
+      "title": "Checkout API validates required guest fields",
+      "layer": "api",
+      "priority": "high",
+      "reason": "API-level validation is faster and more stable than checking all field validation through UI only."
+    }
+  ],
+  "required_inputs": [
+    "Payment failure acceptance criteria",
+    "Guest order lookup rules",
+    "Email confirmation requirements"
+  ],
+  "risk_score": 52,
+  "recommendation": "approve_with_risks",
+  "accountability": {
+    "evidence_based": true,
+    "human_review_required": false,
+    "limitations": ["No actual browser, API, payment, or database execution was performed for this review."]
+  }
+}

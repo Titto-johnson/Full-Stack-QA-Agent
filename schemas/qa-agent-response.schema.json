@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/qa-agent-response.schema.json",
+  "title": "QA Agent Response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "agent_id",
+    "agent_name",
+    "status",
+    "summary",
+    "evidence",
+    "assumptions",
+    "findings",
+    "test_cases",
+    "automation_candidates",
+    "required_inputs",
+    "risk_score",
+    "recommendation",
+    "accountability"
+  ],
+  "properties": {
+    "agent_id": { "type": "string", "minLength": 1 },
+    "agent_name": { "type": "string", "minLength": 1 },
+    "status": {
+      "type": "string",
+      "enum": ["completed", "completed_with_warnings", "blocked", "failed"]
+    },
+    "summary": { "type": "string" },
+    "evidence": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/evidence" }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "findings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/finding" }
+    },
+    "test_cases": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/test_case" }
+    },
+    "automation_candidates": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/automation_candidate" }
+    },
+    "required_inputs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "risk_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "recommendation": {
+      "type": "string",
+      "enum": ["approve", "approve_with_risks", "needs_work", "blocked"]
+    },
+    "accountability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_based", "human_review_required", "limitations"],
+      "properties": {
+        "evidence_based": { "type": "boolean" },
+        "human_review_required": { "type": "boolean" },
+        "limitations": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "source", "description", "captured_at", "content_ref"],
+      "properties": {
+        "id": { "type": "string" },
+        "source": { "type": "string" },
+        "description": { "type": "string" },
+        "captured_at": { "type": "string" },
+        "content_ref": { "type": "string" }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "description", "severity", "category", "evidence_refs", "suggested_action"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "severity": {
+          "type": "string",
+          "enum": ["critical", "high", "medium", "low", "info"]
+        },
+        "category": { "type": "string" },
+        "evidence_refs": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "suggested_action": { "type": "string" }
+      }
+    },
+    "test_case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "type", "priority", "preconditions", "steps", "expected_result", "automation_suitability"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "type": { "type": "string" },
+        "priority": {
+          "type": "string",
+          "enum": ["critical", "high", "medium", "low"]
+        },
+        "preconditions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "steps": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "expected_result": { "type": "string" },
+        "automation_suitability": {
+          "type": "string",
+          "enum": ["high", "medium", "low", "not_recommended"]
+        }
+      }
+    },
+    "automation_candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "layer", "priority", "reason"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "layer": { "type": "string" },
+        "priority": {
+          "type": "string",
+          "enum": ["critical", "high", "medium", "low"]
+        },
+        "reason": { "type": "string" }
+      }
+    }
+  }
+}

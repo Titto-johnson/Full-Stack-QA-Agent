@@ -1,0 +1,9 @@
+node_modules/
+.env
+data/*.json
+data/qa-runs/
+data/tool-audit/
+eval/reports/
+!data/qa-agent-categories.json
+!data/qa-prompt-manifest.json
+*.log

@@ -1,0 +1,49 @@
+{
+  "name": "guest-checkout",
+  "description": "E-commerce guest checkout with payment and persistence implications.",
+  "request": {
+    "run_id": "eval-guest-checkout",
+    "project_context": {
+      "product_name": "ShopFlow",
+      "domain": "E-commerce",
+      "users": ["guest", "registered_user", "admin"],
+      "environments": ["qa", "staging"],
+      "business_goals": ["Allow guest users to complete checkout without account creation"]
+    },
+    "work_item": {
+      "id": "SF-142",
+      "type": "user_story",
+      "title": "Guest checkout",
+      "description": "As a guest user, I can complete checkout without creating an account so that I can buy products faster.",
+      "acceptance_criteria": [
+        "Guest users can enter shipping information.",
+        "Guest users can enter payment information.",
+        "Guest users receive an order confirmation after successful payment.",
+        "The order is visible to admins in the order management page."
+      ]
+    },
+    "artifacts": {
+      "api_specs": ["artifact://openapi/checkout"],
+      "design_links": ["artifact://figma/guest-checkout"],
+      "logs": [],
+      "database_notes": ["Orders should be persisted with customer_email and guest_user flag."],
+      "code_references": [],
+      "screenshots": []
+    },
+    "constraints": {
+      "timeline": "current sprint",
+      "supported_browsers": ["Chrome", "Edge", "Safari"],
+      "supported_devices": ["desktop", "mobile"],
+      "compliance": ["PCI-sensitive payment flow"],
+      "tools_available": ["api_request_adapter", "browser_ui_adapter"]
+    },
+    "execution_mode": "review"
+  },
+  "expectations": {
+    "required_agents": ["requirements_planning", "ui_functional", "api_integration", "database_data", "test_automation", "security_compliance", "release_regression"],
+    "forbidden_agents": [],
+    "recommendations": ["needs_work", "approve_with_risks", "blocked"],
+    "min_risk_score": 40,
+    "required_finding_keywords": ["payment"]
+  }
+}

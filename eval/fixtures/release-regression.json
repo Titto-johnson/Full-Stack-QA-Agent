@@ -1,0 +1,49 @@
+{
+  "name": "release-regression",
+  "description": "Release signoff request with smoke and regression focus.",
+  "request": {
+    "run_id": "eval-release-regression",
+    "project_context": {
+      "product_name": "ClaimsPro",
+      "domain": "Insurance claims",
+      "users": ["claims_adjuster", "supervisor"],
+      "environments": ["staging"],
+      "business_goals": ["Release claim assignment workflow fixes safely"]
+    },
+    "work_item": {
+      "id": "REL-2026-05",
+      "type": "release",
+      "title": "May claims workflow release",
+      "description": "Release includes fixes for claim assignment, supervisor approval, and notification retries. Need smoke, regression, UAT, and production signoff recommendation.",
+      "acceptance_criteria": [
+        "Claim assignment smoke test passes.",
+        "Supervisor approval regression passes.",
+        "Notification retry defect is retested.",
+        "No critical defects remain open."
+      ]
+    },
+    "artifacts": {
+      "api_specs": [],
+      "design_links": [],
+      "logs": ["artifact://logs/staging-notifications"],
+      "database_notes": ["Claim assignment records update assigned_to and assignment_status."],
+      "code_references": [],
+      "screenshots": []
+    },
+    "constraints": {
+      "timeline": "release candidate",
+      "supported_browsers": ["Chrome", "Edge"],
+      "supported_devices": ["desktop"],
+      "compliance": [],
+      "tools_available": ["ci_cd_parser", "log_parser"]
+    },
+    "execution_mode": "plan"
+  },
+  "expectations": {
+    "required_agents": ["requirements_planning", "ui_functional", "database_data", "test_automation", "release_regression"],
+    "forbidden_agents": ["performance_reliability"],
+    "recommendations": ["approve_with_risks", "needs_work", "blocked"],
+    "min_risk_score": 25,
+    "required_finding_keywords": ["release", "evidence"]
+  }
+}

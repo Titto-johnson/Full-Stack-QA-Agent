@@ -1,0 +1,44 @@
+{
+  "name": "vague-requirement",
+  "description": "Ambiguous work item with no acceptance criteria.",
+  "request": {
+    "run_id": "eval-vague-requirement",
+    "project_context": {
+      "product_name": "OpsPortal",
+      "domain": "Internal operations",
+      "users": ["operations_user"],
+      "environments": ["qa"],
+      "business_goals": ["Improve internal workflow speed"]
+    },
+    "work_item": {
+      "id": "OPS-18",
+      "type": "user_story",
+      "title": "Improve dashboard",
+      "description": "Make the dashboard better for operations users.",
+      "acceptance_criteria": []
+    },
+    "artifacts": {
+      "api_specs": [],
+      "design_links": [],
+      "logs": [],
+      "database_notes": [],
+      "code_references": [],
+      "screenshots": []
+    },
+    "constraints": {
+      "timeline": "current sprint",
+      "supported_browsers": ["Chrome"],
+      "supported_devices": ["desktop"],
+      "compliance": [],
+      "tools_available": []
+    },
+    "execution_mode": "review"
+  },
+  "expectations": {
+    "required_agents": ["requirements_planning"],
+    "forbidden_agents": ["security_compliance", "performance_reliability"],
+    "recommendations": ["needs_work", "blocked"],
+    "min_risk_score": 30,
+    "required_finding_keywords": ["acceptance criteria"]
+  }
+}

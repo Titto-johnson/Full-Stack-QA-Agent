@@ -1,0 +1,63 @@
+{
+  "version": "0.1.0",
+  "agentPrompts": [
+    {
+      "agent_id": "requirements_planning",
+      "agent_name": "Requirement QA Agent",
+      "prompt_path": "prompts/qa-agents/requirement-qa-agent.md"
+    },
+    {
+      "agent_id": "ui_functional",
+      "agent_name": "UI QA Agent",
+      "prompt_path": "prompts/qa-agents/ui-qa-agent.md"
+    },
+    {
+      "agent_id": "api_integration",
+      "agent_name": "API QA Agent",
+      "prompt_path": "prompts/qa-agents/api-qa-agent.md"
+    },
+    {
+      "agent_id": "database_data",
+      "agent_name": "Database QA Agent",
+      "prompt_path": "prompts/qa-agents/database-qa-agent.md"
+    },
+    {
+      "agent_id": "test_automation",
+      "agent_name": "Automation QA Agent",
+      "prompt_path": "prompts/qa-agents/automation-qa-agent.md"
+    },
+    {
+      "agent_id": "performance_reliability",
+      "agent_name": "Performance QA Agent",
+      "prompt_path": "prompts/qa-agents/performance-qa-agent.md"
+    },
+    {
+      "agent_id": "security_compliance",
+      "agent_name": "Security QA Agent",
+      "prompt_path": "prompts/qa-agents/security-qa-agent.md"
+    },
+    {
+      "agent_id": "release_regression",
+      "agent_name": "Release QA Agent",
+      "prompt_path": "prompts/qa-agents/release-qa-agent.md"
+    }
+  ],
+  "supervisorPrompts": [
+    {
+      "id": "qa_orchestrator",
+      "name": "QA Orchestrator",
+      "prompt_path": "prompts/supervisors/qa-orchestrator.md"
+    },
+    {
+      "id": "qa_review_board",
+      "name": "QA Review Board",
+      "prompt_path": "prompts/supervisors/qa-review-board.md"
+    }
+  ],
+  "schemas": {
+    "request": "schemas/qa-request.schema.json",
+    "agent_response": "schemas/qa-agent-response.schema.json",
+    "orchestrator_response": "schemas/qa-orchestrator-response.schema.json",
+    "review_board_response": "schemas/qa-review-board-response.schema.json"
+  }
+}

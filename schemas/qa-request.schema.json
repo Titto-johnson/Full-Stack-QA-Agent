@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/qa-request.schema.json",
+  "title": "QA Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "project_context", "work_item", "artifacts", "constraints", "execution_mode"],
+  "properties": {
+    "run_id": { "type": "string", "minLength": 1 },
+    "project_context": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["product_name", "domain", "users", "environments", "business_goals"],
+      "properties": {
+        "product_name": { "type": "string" },
+        "domain": { "type": "string" },
+        "users": { "type": "array", "items": { "type": "string" } },
+        "environments": { "type": "array", "items": { "type": "string" } },
+        "business_goals": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "work_item": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["id", "type", "title", "description", "acceptance_criteria"],
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "acceptance_criteria": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["api_specs", "design_links", "logs", "database_notes", "code_references", "screenshots"],
+      "properties": {
+        "api_specs": { "type": "array", "items": { "type": "string" } },
+        "design_links": { "type": "array", "items": { "type": "string" } },
+        "logs": { "type": "array", "items": { "type": "string" } },
+        "database_notes": { "type": "array", "items": { "type": "string" } },
+        "code_references": { "type": "array", "items": { "type": "string" } },
+        "screenshots": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["timeline", "supported_browsers", "supported_devices", "compliance", "tools_available"],
+      "properties": {
+        "timeline": { "type": "string" },
+        "supported_browsers": { "type": "array", "items": { "type": "string" } },
+        "supported_devices": { "type": "array", "items": { "type": "string" } },
+        "compliance": { "type": "array", "items": { "type": "string" } },
+        "tools_available": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "execution_mode": {
+      "type": "string",
+      "enum": ["plan", "review", "generate_tests", "execute_checklist", "summarize"]
+    }
+  }
+}

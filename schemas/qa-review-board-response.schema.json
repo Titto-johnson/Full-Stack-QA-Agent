@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/qa-review-board-response.schema.json",
+  "title": "QA Review Board Response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "status",
+    "executive_summary",
+    "final_recommendation",
+    "overall_risk_score",
+    "merged_findings",
+    "coverage_summary",
+    "required_next_actions",
+    "open_questions",
+    "accountability"
+  ],
+  "properties": {
+    "run_id": { "type": "string", "minLength": 1 },
+    "status": {
+      "type": "string",
+      "enum": ["completed", "completed_with_warnings", "blocked", "failed"]
+    },
+    "executive_summary": { "type": "string" },
+    "final_recommendation": {
+      "type": "string",
+      "enum": ["approve", "approve_with_risks", "needs_work", "blocked"]
+    },
+    "overall_risk_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "merged_findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "description", "severity", "source_agents", "evidence_refs", "required_action"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "severity": {
+            "type": "string",
+            "enum": ["critical", "high", "medium", "low", "info"]
+          },
+          "source_agents": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "required_action": { "type": "string" }
+        }
+      }
+    },
+    "coverage_summary": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "required_next_actions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "accountability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_based", "assumptions", "human_review_required", "limitations"],
+      "properties": {
+        "evidence_based": { "type": "boolean" },
+        "assumptions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "human_review_required": { "type": "boolean" },
+        "limitations": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

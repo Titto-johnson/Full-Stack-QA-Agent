@@ -1,0 +1,60 @@
+{
+  "run_id": "qa-run-guest-checkout-001",
+  "status": "completed",
+  "executive_summary": "The guest checkout story is directionally testable, but it needs additional failure-state and payment-related criteria before release readiness can be confirmed.",
+  "final_recommendation": "needs_work",
+  "overall_risk_score": 66,
+  "merged_findings": [
+    {
+      "id": "MF-001",
+      "title": "Payment failure behavior is undefined",
+      "description": "Multiple QA categories depend on clear behavior for declined payments, provider timeouts, retries, cancellation, and user-facing messages.",
+      "severity": "medium",
+      "source_agents": ["requirements_planning", "api_integration", "ui_functional", "security_compliance"],
+      "evidence_refs": ["E-001"],
+      "required_action": "Add acceptance criteria and API error contract for payment failure scenarios."
+    },
+    {
+      "id": "MF-002",
+      "title": "Release evidence is not available yet",
+      "description": "No browser execution, API execution, database validation, or regression result evidence has been captured.",
+      "severity": "medium",
+      "source_agents": ["release_regression"],
+      "evidence_refs": [],
+      "required_action": "Run smoke, API, and database validation before signoff."
+    }
+  ],
+  "coverage_summary": {
+    "requirements": "partial",
+    "ui": "planned",
+    "api": "planned",
+    "database": "planned",
+    "automation": "partial",
+    "performance": "not_selected",
+    "security": "partial",
+    "release": "not_ready"
+  },
+  "required_next_actions": [
+    "Define payment failure and retry acceptance criteria.",
+    "Confirm guest order lookup and email confirmation rules.",
+    "Execute browser smoke test for successful guest checkout.",
+    "Execute API validation for checkout payload and payment error responses.",
+    "Validate order persistence and admin visibility in the database."
+  ],
+  "open_questions": [
+    "Should guests be able to retrieve order status after checkout?",
+    "What exact payment provider error messages should be shown to users?",
+    "What payment-related data is allowed to be stored?"
+  ],
+  "accountability": {
+    "evidence_based": true,
+    "assumptions": [
+      "Payment is processed by an external provider.",
+      "The current review is artifact-based and not execution-based."
+    ],
+    "human_review_required": true,
+    "limitations": [
+      "No live UI, API, database, or payment-provider evidence was supplied."
+    ]
+  }
+}
